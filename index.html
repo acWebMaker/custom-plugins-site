@@ -130,17 +130,17 @@ payment:
       <div class="section-heading reveal">
         <p class="eyebrow">PAY TO BUILD</p>
         <h2 data-setting="pricingTitle">Choose a package</h2>
-        <p>Replace the buttons with your real Stripe, PayPal, Cash App, or Discord checkout link.</p>
+        <p>Click a package to get my Discord and email so you can send your plugin idea.</p>
       </div>
       <div class="pricing-grid">
         <article class="price-card reveal">
-          <h3 data-setting="starterName">Starter Plugin</h3><p class="price" data-setting="starterPrice">$25+</p><p data-setting="starterDesc">Simple custom command, item, small ability, or utility plugin.</p><ul><li>1–2 features</li><li>Basic config</li><li>Setup help</li></ul><a class="btn btn-secondary pay-btn" href="https://discord.com/" target="_blank">Order Starter</a>
+          <h3 data-setting="starterName">Starter Plugin</h3><p class="price" data-setting="starterPrice">$25+</p><p data-setting="starterDesc">Simple custom command, item, small ability, or utility plugin.</p><ul><li>1–2 features</li><li>Basic config</li><li>Setup help</li></ul><button class="btn btn-secondary pay-btn" type="button" data-package="Starter Plugin">Order Starter</button>
         </article>
         <article class="price-card featured reveal delay-1">
-          <div class="badge">Most Popular</div><h3 data-setting="smpName">SMP System</h3><p class="price" data-setting="smpPrice">$75+</p><p data-setting="smpDesc">Full gameplay system for servers that want custom mechanics.</p><ul><li>Abilities or economy</li><li>Cooldowns and permissions</li><li>Config + commands</li><li>Bug fix pass</li></ul><a class="btn btn-primary pay-btn" href="https://discord.com/" target="_blank">Order SMP System</a>
+          <div class="badge">Most Popular</div><h3 data-setting="smpName">SMP System</h3><p class="price" data-setting="smpPrice">$75+</p><p data-setting="smpDesc">Full gameplay system for servers that want custom mechanics.</p><ul><li>Abilities or economy</li><li>Cooldowns and permissions</li><li>Config + commands</li><li>Bug fix pass</li></ul><button class="btn btn-primary pay-btn" type="button" data-package="SMP System">Order SMP System</button>
         </article>
         <article class="price-card reveal delay-2">
-          <h3 data-setting="fullName">Full Custom Plugin</h3><p class="price" data-setting="fullPrice">$150+</p><p data-setting="fullDesc">Big plugin with multiple systems, GUIs, custom items, and server-specific gameplay.</p><ul><li>Multiple modules</li><li>Custom GUIs</li><li>Testing support</li><li>Priority build</li></ul><a class="btn btn-secondary pay-btn" href="https://discord.com/" target="_blank">Order Full Build</a>
+          <h3 data-setting="fullName">Full Custom Plugin</h3><p class="price" data-setting="fullPrice">$150+</p><p data-setting="fullDesc">Big plugin with multiple systems, GUIs, custom items, and server-specific gameplay.</p><ul><li>Multiple modules</li><li>Custom GUIs</li><li>Testing support</li><li>Priority build</li></ul><button class="btn btn-secondary pay-btn" type="button" data-package="Full Custom Plugin">Order Full Build</button>
         </article>
       </div>
     </section>
@@ -183,6 +183,28 @@ payment:
     </div>
   </div>
 
+  <div class="modal" id="contactModal" aria-hidden="true">
+    <div class="modal-box contact-box">
+      <button class="modal-close contact-close" aria-label="Close">×</button>
+      <p class="eyebrow">ORDER CONTACT</p>
+      <h3 id="contactTitle">Order a Plugin</h3>
+      <p class="contact-text">Message me with the package name, your Minecraft version, and what you want the plugin to do.</p>
+      <div class="contact-options">
+        <div class="contact-card">
+          <span>Discord</span>
+          <strong id="discordText">purple200pumps</strong>
+          <button class="copy-contact" type="button" data-copy="purple200pumps">Copy Discord</button>
+        </div>
+        <div class="contact-card">
+          <span>Email</span>
+          <strong id="emailText">fazecrow31@gmail.com</strong>
+          <a class="copy-contact email-link" href="mailto:fazecrow31@gmail.com?subject=Minecraft%20Plugin%20Order">Email Me</a>
+        </div>
+      </div>
+      <p id="copyStatus" class="copy-status" hidden>Copied.</p>
+    </div>
+  </div>
+
   <button id="adminSecret" class="admin-secret" aria-label="Admin panel"></button>
   <div class="admin-lock" id="adminLock" aria-hidden="true">
     <div class="admin-lock-box">
@@ -197,7 +219,7 @@ payment:
 
   <footer>
     <p>© 2026 Custom Plugins. Built for custom Minecraft plugin commissions.</p>
-    <p>Discord: <strong>:purple200pumps</strong></p>
+    <p>Discord: <strong>purple200pumps</strong> • Email: <strong>fazecrow31@gmail.com</strong></p>
     <p class="tiny-hint">Admin: hidden bottom-left button or press Ctrl + Shift + A.</p>
   </footer>
 

@@ -69,9 +69,46 @@ document.querySelectorAll('[data-plugin]').forEach(btn => {
     modal.setAttribute('aria-hidden', 'false');
   });
 });
-document.querySelector('.modal-close').addEventListener('click', closeModal);
+modal.querySelector('.modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+
+
+// Package order popup: shows Discord and email instead of leaving the page.
+const contactModal = document.getElementById('contactModal');
+const contactTitle = document.getElementById('contactTitle');
+const contactClose = document.querySelector('.contact-close');
+const copyStatus = document.getElementById('copyStatus');
+
+function openContactModal(packageName){
+  contactTitle.textContent = `Order: ${packageName}`;
+  copyStatus.hidden = true;
+  contactModal.classList.add('show');
+  contactModal.setAttribute('aria-hidden', 'false');
+}
+function closeContactModal(){
+  contactModal.classList.remove('show');
+  contactModal.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelectorAll('.pay-btn').forEach(button => {
+  button.addEventListener('click', () => openContactModal(button.dataset.package || 'Custom Plugin'));
+});
+contactClose.addEventListener('click', closeContactModal);
+contactModal.addEventListener('click', e => { if (e.target === contactModal) closeContactModal(); });
+
+document.querySelectorAll('[data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyStatus.textContent = `Copied: ${text}`;
+    } catch {
+      copyStatus.textContent = `Copy this: ${text}`;
+    }
+    copyStatus.hidden = false;
+  });
+});
 
 const form = document.getElementById('orderForm');
 const output = document.getElementById('orderOutput');
@@ -153,4 +190,6 @@ adminPassword.addEventListener('keydown', e => { if (e.key === 'Enter') tryAdmin
 document.addEventListener('keydown', e => {
   if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') openAdminLock();
   if (e.key === 'Escape' && adminLock.classList.contains('show')) closeAdminLock();
+  if (e.key === 'Escape' && contactModal.classList.contains('show')) closeContactModal();
+  if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
 });
