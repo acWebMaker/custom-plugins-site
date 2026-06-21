@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Plugins Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <main class="admin-wrap">
+    <section id="adminGate" class="admin-hero admin-gate">
+      <p class="eyebrow">SECURE ADMIN</p>
+      <h1>Admin login</h1>
+      <p>This page is hidden from normal visitors and locks after repeated wrong attempts.</p>
+      <label>Admin Password<input id="adminGatePassword" type="password" autocomplete="current-password" placeholder="Enter password"></label>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="adminGateUnlock" type="button">Unlock Admin</button>
+        <a class="btn btn-secondary" href="index.html">← Back to site</a>
+      </div>
+      <p id="adminGateError" class="admin-error" hidden>Wrong password or too many attempts. Try again later.</p>
+    </section>
+
+    <section id="adminPanel" hidden>
+      <section class="admin-hero">
+        <p class="eyebrow">CUSTOM PLUGINS ADMIN</p>
+        <h1>Edit your site</h1>
+        <p>Change the prices and wording below. Press save, then go back to the homepage to see the updates on this browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-secondary" href="index.html">← Back to site</a>
+          <button class="btn btn-secondary" id="resetBtn" type="button">Reset Default Text</button>
+          <button class="btn btn-secondary" id="logoutBtn" type="button">Lock Admin</button>
+        </div>
+      </section>
+
+      <form id="settingsForm" class="admin-editor">
+      <div class="admin-section">
+        <h2>Brand + Hero</h2>
+        <label>Site Name<input name="brandName"></label>
+        <label>Hero Title<textarea name="heroTitle" rows="2"></textarea></label>
+        <label>Hero Text<textarea name="heroText" rows="4"></textarea></label>
+      </div>
+
+      <div class="admin-section">
+        <h2>Section Titles</h2>
+        <label>Plugins Title<input name="pluginsTitle"></label>
+        <label>Pricing Title<input name="pricingTitle"></label>
+        <label>Order Title<input name="orderTitle"></label>
+      </div>
+
+      <div class="admin-section cards-3">
+        <div>
+          <h3>Starter Package</h3>
+          <label>Name<input name="starterName"></label>
+          <label>Price<input name="starterPrice"></label>
+          <label>Description<textarea name="starterDesc" rows="4"></textarea></label>
+        </div>
+        <div>
+          <h3>SMP Package</h3>
+          <label>Name<input name="smpName"></label>
+          <label>Price<input name="smpPrice"></label>
+          <label>Description<textarea name="smpDesc" rows="4"></textarea></label>
+        </div>
+        <div>
+          <h3>Full Package</h3>
+          <label>Name<input name="fullName"></label>
+          <label>Price<input name="fullPrice"></label>
+          <label>Description<textarea name="fullDesc" rows="4"></textarea></label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Save Changes</button>
+      <div id="savedMessage" class="order-output" hidden>Saved. Open the homepage to see your edited text and prices.</div>
+      </form>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
