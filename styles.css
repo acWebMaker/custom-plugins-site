@@ -120,3 +120,24 @@ body{background:radial-gradient(circle at 16% 8%,rgba(0,229,255,.19),transparent
 @media(max-width:700px){
   .contact-options{grid-template-columns:1fr;}
 }
+
+
+.generated-message-wrap{
+  margin: 18px 0;
+  display: grid;
+  gap: 10px;
+}
+.generated-message-wrap label{
+  color: var(--green);
+  font-family: 'Press Start 2P';
+  font-size: 10px;
+}
+.generated-message-wrap textarea{
+  min-height: 210px;
+  line-height: 1.45;
+  border-color: rgba(0,229,255,.35);
+}
+.copy-message-btn{
+  background: linear-gradient(135deg,var(--green),var(--lime));
+  color:#031014;
+}

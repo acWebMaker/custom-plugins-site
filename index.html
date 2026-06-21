@@ -162,7 +162,7 @@ payment:
       <div class="order-card reveal">
         <p class="eyebrow">READY?</p>
         <h2 data-setting="orderTitle">Order your custom plugin</h2>
-        <p>Fill this out and replace the form action with Formspree, Google Forms, or your own backend.</p>
+        <p>Fill this out, then copy the generated order message and send it to me on Discord or email.</p>
         <form id="orderForm" autocomplete="on">
           <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Leave this blank">
           <div class="form-row"><input required name="name" placeholder="Your name"><input required name="discord" placeholder="Discord username"></div>
@@ -188,7 +188,12 @@ payment:
       <button class="modal-close contact-close" aria-label="Close">×</button>
       <p class="eyebrow">ORDER CONTACT</p>
       <h3 id="contactTitle">Order a Plugin</h3>
-      <p class="contact-text">Message me with the package name, your Minecraft version, and what you want the plugin to do.</p>
+      <p class="contact-text" id="contactText">Message me with the package name, your Minecraft version, and what you want the plugin to do.</p>
+      <div id="generatedMessageWrap" class="generated-message-wrap" hidden>
+        <label for="generatedMessage">Your order message</label>
+        <textarea id="generatedMessage" rows="9" readonly></textarea>
+        <button class="copy-contact copy-message-btn" type="button" id="copyOrderMessage">Copy Order Message</button>
+      </div>
       <div class="contact-options">
         <div class="contact-card">
           <span>Discord</span>

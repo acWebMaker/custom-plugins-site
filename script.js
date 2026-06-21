@@ -74,21 +74,44 @@ modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
 
 
-// Package order popup: shows Discord and email instead of leaving the page.
+// Package/order popup: shows Discord, email, and optional generated order message.
 const contactModal = document.getElementById('contactModal');
 const contactTitle = document.getElementById('contactTitle');
+const contactText = document.getElementById('contactText');
 const contactClose = document.querySelector('.contact-close');
 const copyStatus = document.getElementById('copyStatus');
+const generatedMessageWrap = document.getElementById('generatedMessageWrap');
+const generatedMessage = document.getElementById('generatedMessage');
+const copyOrderMessage = document.getElementById('copyOrderMessage');
 
-function openContactModal(packageName){
+function openContactModal(packageName, orderMessage = ''){
   contactTitle.textContent = `Order: ${packageName}`;
   copyStatus.hidden = true;
+
+  if (orderMessage) {
+    contactText.textContent = 'Copy this completed order message, then send it to me on Discord or email.';
+    generatedMessageWrap.hidden = false;
+    generatedMessage.value = orderMessage;
+  } else {
+    contactText.textContent = 'Message me with the package name, your Minecraft version, and what you want the plugin to do.';
+    generatedMessageWrap.hidden = true;
+    generatedMessage.value = '';
+  }
+
   contactModal.classList.add('show');
   contactModal.setAttribute('aria-hidden', 'false');
 }
 function closeContactModal(){
   contactModal.classList.remove('show');
   contactModal.setAttribute('aria-hidden', 'true');
+}
+async function copyText(text){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 document.querySelectorAll('.pay-btn').forEach(button => {
@@ -100,14 +123,17 @@ contactModal.addEventListener('click', e => { if (e.target === contactModal) clo
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
     const text = button.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(text);
-      copyStatus.textContent = `Copied: ${text}`;
-    } catch {
-      copyStatus.textContent = `Copy this: ${text}`;
-    }
+    const copied = await copyText(text);
+    copyStatus.textContent = copied ? `Copied: ${text}` : `Copy this: ${text}`;
     copyStatus.hidden = false;
   });
+});
+
+copyOrderMessage.addEventListener('click', async () => {
+  const text = generatedMessage.value;
+  const copied = await copyText(text);
+  copyStatus.textContent = copied ? 'Order message copied. Send it on Discord or email.' : 'Copy failed. Highlight the message and copy it manually.';
+  copyStatus.hidden = false;
 });
 
 const form = document.getElementById('orderForm');
@@ -115,10 +141,38 @@ const output = document.getElementById('orderOutput');
 form.addEventListener('submit', e => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  const message = `COPY THIS ORDER MESSAGE AND SEND IT ON DISCORD:\n\nName: ${data.name}\nDiscord: ${data.discord}\nMinecraft Version: ${data.version}\nBudget: ${data.budget}\nPlugin Idea: ${data.idea}\n\nI want a quote for this custom Minecraft plugin.`;
+
+  if (data.website) return; // bot honeypot
+
+  const rawValues = [data.name, data.discord, data.version, data.budget, data.idea];
+  if (rawValues.some(containsDangerousInput)) {
+    output.hidden = false;
+    output.textContent = 'Please remove links, scripts, or unsafe characters from the form.';
+    output.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const name = cleanText(data.name, 80);
+  const discord = cleanText(data.discord, 80);
+  const version = cleanText(data.version, 40);
+  const budget = cleanText(data.budget, 40);
+  const idea = cleanText(data.idea, 900);
+
+  const message = `MINECRAFT PLUGIN ORDER REQUEST
+
+Name: ${name}
+Discord: ${discord}
+Minecraft Version: ${version}
+Budget: ${budget}
+
+Plugin Idea:
+${idea}
+
+I want a quote for this custom Minecraft plugin.`;
+
   output.hidden = false;
-  output.textContent = message;
-  output.scrollIntoView({behavior:'smooth', block:'center'});
+  output.innerHTML = '<strong>Order message generated.</strong><br>Use the popup to copy it and send it to me on Discord or email.';
+  openContactModal('Custom Plugin Request', message);
 });
 
 // Editable site text/prices loaded from the hidden admin panel.
