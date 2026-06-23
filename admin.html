@@ -3,82 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Plugins Admin Panel</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; frame-ancestors 'none';" />
+  <title>Custom Plugins Admin</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{min-height:100vh;padding:40px clamp(16px,5vw,80px)}.admin-wrap{max-width:1000px;margin:auto}.admin-box{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,27,46,.88),rgba(5,7,13,.82));border-radius:28px;padding:28px;box-shadow:var(--shadow);margin-bottom:18px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-grid label{display:grid;gap:8px;color:var(--muted);font-weight:800}.admin-grid input,.admin-grid textarea{border:1px solid var(--line);border-radius:16px;background:#050911;color:var(--text);padding:14px}.admin-grid textarea{min-height:100px;grid-column:1/-1}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.login{max-width:520px;margin:12vh auto}.hidden{display:none}.warning{color:var(--muted);line-height:1.6}.admin-top{display:flex;justify-content:space-between;gap:16px;align-items:center}.admin-top a{color:var(--cyan)}@media(max-width:800px){.admin-grid{grid-template-columns:1fr}}
+  </style>
 </head>
-<body class="admin-page">
-  <main class="admin-wrap">
-    <section id="adminGate" class="admin-hero admin-gate">
-      <p class="eyebrow">SECURE ADMIN</p>
-      <h1>Admin login</h1>
-      <p>This page is hidden from normal visitors and locks after repeated wrong attempts.</p>
-      <label>Admin Password<input id="adminGatePassword" type="password" autocomplete="current-password" placeholder="Enter password"></label>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="adminGateUnlock" type="button">Unlock Admin</button>
-        <a class="btn btn-secondary" href="index.html">← Back to site</a>
+<body>
+  <div class="admin-wrap">
+    <div class="admin-box login" id="loginBox">
+      <p class="eyebrow">Hidden panel</p>
+      <h1>Admin Login</h1>
+      <p class="warning">This is front-end protection for GitHub Pages. Real private admin editing needs backend hosting.</p>
+      <div class="admin-grid"><label>Password<input type="password" id="adminPass" placeholder="Password" /></label></div>
+      <div class="admin-actions"><button class="primary-btn" id="loginBtn">Unlock</button><a class="secondary-btn" href="index.html">Back to site</a></div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="admin-box admin-top">
+        <div><p class="eyebrow">Control panel</p><h1>Edit site wording</h1></div>
+        <a href="index.html">← Back to site</a>
       </div>
-      <p id="adminGateError" class="admin-error" hidden>Wrong password or too many attempts. Try again later.</p>
-    </section>
-
-    <section id="adminPanel" hidden>
-      <section class="admin-hero">
-        <p class="eyebrow">CUSTOM PLUGINS ADMIN</p>
-        <h1>Edit your site</h1>
-        <p>Change the prices and wording below. Press save, then go back to the homepage to see the updates on this browser.</p>
-        <div class="hero-actions">
-          <a class="btn btn-secondary" href="index.html">← Back to site</a>
-          <button class="btn btn-secondary" id="resetBtn" type="button">Reset Default Text</button>
-          <button class="btn btn-secondary" id="logoutBtn" type="button">Lock Admin</button>
+      <div class="admin-box">
+        <p class="warning">These changes save in your browser with localStorage. For GitHub Pages, to make permanent public edits, copy the exported JSON into your code or ask me to bake the edits into a new ZIP.</p>
+        <div class="admin-grid">
+          <label>Site Name<input id="siteName" /></label>
+          <label>Hero Title<input id="heroTitle" /></label>
+          <label>Hero Text<textarea id="heroText"></textarea></label>
         </div>
-      </section>
-
-      <form id="settingsForm" class="admin-editor">
-      <div class="admin-section">
-        <h2>Brand + Hero</h2>
-        <label>Site Name<input name="brandName"></label>
-        <label>Hero Title<textarea name="heroTitle" rows="2"></textarea></label>
-        <label>Hero Text<textarea name="heroText" rows="4"></textarea></label>
-      </div>
-
-      <div class="admin-section">
-        <h2>Section Titles</h2>
-        <label>Plugins Title<input name="pluginsTitle"></label>
-        <label>Pricing Title<input name="pricingTitle"></label>
-        <label>Order Title<input name="orderTitle"></label>
-      </div>
-
-      <div class="admin-section cards-3">
-        <div>
-          <h3>Starter Package</h3>
-          <label>Name<input name="starterName"></label>
-          <label>Price<input name="starterPrice"></label>
-          <label>Description<textarea name="starterDesc" rows="4"></textarea></label>
-        </div>
-        <div>
-          <h3>SMP Package</h3>
-          <label>Name<input name="smpName"></label>
-          <label>Price<input name="smpPrice"></label>
-          <label>Description<textarea name="smpDesc" rows="4"></textarea></label>
-        </div>
-        <div>
-          <h3>Full Package</h3>
-          <label>Name<input name="fullName"></label>
-          <label>Price<input name="fullPrice"></label>
-          <label>Description<textarea name="fullDesc" rows="4"></textarea></label>
+        <div class="admin-actions">
+          <button class="primary-btn" id="saveBtn">Save Preview Edits</button>
+          <button class="secondary-btn" id="exportBtn">Export JSON</button>
+          <button class="secondary-btn" id="resetBtn">Reset</button>
         </div>
       </div>
-
-      <button class="btn btn-primary" type="submit">Save Changes</button>
-      <div id="savedMessage" class="order-output" hidden>Saved. Open the homepage to see your edited text and prices.</div>
-      </form>
-    </section>
-  </main>
-  <script src="admin.js"></script>
+      <div class="admin-box"><h2>Exported content</h2><textarea id="exportBox" class="generated-message" readonly></textarea></div>
+    </div>
+  </div>
+<script src="admin.js"></script>
 </body>
 </html>

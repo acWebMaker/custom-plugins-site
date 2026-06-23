@@ -1,25 +1,25 @@
-# Security Notes for Custom Plugins
+# Security Notes
 
-This is a static GitHub Pages website, so it cannot have a real server firewall or a truly private admin panel by itself.
+This website is built for GitHub Pages, which is static hosting.
 
-What was added:
+## What this version includes
+- Content Security Policy meta tag
+- Hidden admin access
+- Admin page password prompt
+- Basic lock separation with sessionStorage
+- Input cleaning for the order message generator
+- Honeypot anti-bot field
+- No external scripts
 
-- Content Security Policy meta tags to reduce script injection risk.
-- Hidden honeypot field on the order form to block basic bots.
-- Input cleaning that removes angle brackets before displaying copied order text.
-- Admin page password gate on both the homepage shortcut and `admin.html`.
-- Password is stored as a SHA-256 hash instead of plain text.
-- Login attempt lockout after repeated wrong attempts.
-- Admin page has `noindex, nofollow` to discourage search engines.
-- Admin edits use `textContent` / localStorage, not raw HTML.
+## Important limit
+A static website cannot have a truly private admin panel, database, or real firewall. Anyone can inspect front-end code if they know how.
 
-Important limit:
+For real production security, use:
+- Vercel / Netlify functions
+- Firebase Auth
+- Supabase Auth
+- Cloudflare Turnstile
+- Stripe Checkout
+- A backend database
 
-Because GitHub Pages is static, visitors can still view the site code. This admin panel is fine for quick local edits, but it is not safe for real private business settings or real payments.
-
-For real security, use one of these:
-
-- GitHub Pages for the public site + remove `admin.html` before publishing.
-- Netlify/Vercel with password-protected serverless functions.
-- Firebase/Supabase auth with a real database.
-- Stripe Payment Links or PayPal checkout for payments instead of collecting payment data yourself.
+For now, this site is good for showcasing services, generating order messages, and sending customers to Discord/email.

@@ -3,242 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Plugins | Minecraft Plugin Commissions</title>
-  <meta name="description" content="Order custom Minecraft plugins for SMPs, lifesteal, factions, abilities, domains, vaults, scrolls, GUIs, economies, and unique server systems." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta name="description" content="Custom Plugins - Minecraft plugin development for SMPs, custom servers, abilities, domains, economies, GUI systems, and gameplay features." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Custom Plugins | Minecraft Plugin Dev</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="noise"></div>
-  <div class="aurora aurora-one"></div>
-  <div class="aurora aurora-two"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a href="#home" class="brand" aria-label="Custom Plugins home">
-      <span class="brand-mark"><i></i></span>
-      <span data-setting="brandName">Custom Plugins</span>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Custom Plugins home">
+      <span class="brand-mark">CP</span>
+      <span>
+        <strong data-edit="siteName">Custom Plugins</strong>
+        <small>Minecraft systems, coded clean</small>
+      </span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu">☰</button>
-    <nav class="nav-links">
+    <nav class="nav">
       <a href="#plugins">Plugins</a>
+      <a href="#packages">Prices</a>
       <a href="#lab">Build Lab</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#order" class="nav-cta">Order</a>
+      <a href="#order">Order</a>
     </nav>
+    <button class="pill-btn" data-open-contact="Quick Contact">Contact</button>
   </header>
 
-  <main id="home">
-    <section class="hero section">
-      <div class="hero-copy-wrap reveal">
-        <p class="eyebrow">CUSTOM SMP CODE • PAPER / SPIGOT • SERVER SYSTEMS</p>
-        <h1 data-setting="heroTitle">Plugins that make your server feel impossible to copy.</h1>
-        <p class="hero-copy" data-setting="heroText">I build custom Minecraft plugins for SMP owners who want abilities, items, GUIs, domains, totems, vaults, economies, cooldowns, particles, boss bars, and gameplay systems made for their server.</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">⚡ Private SMP plugin developer</div>
+        <h1 data-edit="heroTitle">Plugins that make your server feel custom, alive, and worth playing.</h1>
+        <p data-edit="heroText">I build Minecraft plugins for SMPs, custom items, abilities, domains, GUIs, factions, events, and server-specific mechanics.</p>
         <div class="hero-actions">
-          <a href="#order" class="btn btn-primary">Build My Plugin</a>
-          <a href="#plugins" class="btn btn-glass">View Builds</a>
+          <a class="primary-btn" href="#packages">Choose a package</a>
+          <button class="secondary-btn" data-open-contact="Custom Build">Ask for a custom build</button>
         </div>
-        <div class="trust-strip" aria-label="features">
-          <span>⚙ Custom Configs</span>
-          <span>🧪 Tested Systems</span>
-          <span>💬 Discord Orders</span>
+        <div class="stats">
+          <div><strong>6+</strong><span>plugin styles</span></div>
+          <div><strong>1.21+</strong><span>modern servers</span></div>
+          <div><strong>Fast</strong><span>Discord ordering</span></div>
         </div>
       </div>
 
-      <div class="core-card reveal delay-1" aria-label="animated server core preview">
-        <div class="core-orbit"><span></span><span></span><span></span></div>
-        <div class="server-core">
-          <div class="core-pulse">ONLINE</div>
-          <h2>PLUGIN CORE</h2>
-          <p>Commission slots open</p>
-          <div class="load-bars">
-            <div><span style="--w:92%"></span></div>
-            <div><span style="--w:74%"></span></div>
-            <div><span style="--w:86%"></span></div>
+      <div class="hero-visual reveal delay-1" aria-label="animated plugin command center">
+        <div class="terminal-card">
+          <div class="terminal-top"><span></span><span></span><span></span><em>customplugins.dev</em></div>
+          <div class="terminal-body">
+            <p><b>$</b> load server-core.jar</p>
+            <p class="ok">✔ Economy hooked</p>
+            <p class="ok">✔ Permissions synced</p>
+            <p class="ok">✔ Custom abilities enabled</p>
+            <p><b>$</b> deploy <span class="typewriter" id="typewriter">SoulForge</span></p>
           </div>
         </div>
-        <div class="floating-chip chip-a">SoulForge.jar</div>
-        <div class="floating-chip chip-b">Domains.yml</div>
-        <div class="floating-chip chip-c">Abilities.java</div>
-      </div>
-    </section>
-
-    <section class="marquee" aria-label="plugin types">
-      <div class="marquee-track">
-        <span>Custom Totems</span><span>Domains</span><span>Factions</span><span>Economy</span><span>Vaults</span><span>JJK Systems</span><span>Greek Gods</span><span>Scrolls</span><span>Lifesteal</span><span>Boss Bars</span>
-        <span>Custom Totems</span><span>Domains</span><span>Factions</span><span>Economy</span><span>Vaults</span><span>JJK Systems</span><span>Greek Gods</span><span>Scrolls</span><span>Lifesteal</span><span>Boss Bars</span>
-      </div>
-    </section>
-
-    <section id="plugins" class="section plugins-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">PLUGIN DISPLAY</p>
-        <h2 data-setting="pluginsTitle">Builds I can make</h2>
-        <p>Each card opens a quick preview so people instantly understand what you can build.</p>
-      </div>
-
-      <div class="plugin-grid">
-        <article class="plugin-card reveal" data-rarity="Legendary">
-          <div class="card-top"><span class="icon">⚔</span><span class="tag">Team PvP</span></div>
-          <h3>Factions</h3><p>Claims, team power, bases, raids, commands, permissions, and config files.</p>
-          <button data-plugin="Factions" class="ghost-btn">Open Build File</button>
-        </article>
-        <article class="plugin-card reveal delay-1" data-rarity="Mythic">
-          <div class="card-top"><span class="icon">⚡</span><span class="tag">Powers</span></div>
-          <h3>Greek Gods</h3><p>God roles, passives, ability cooldowns, special items, and themed progression.</p>
-          <button data-plugin="Greek Gods" class="ghost-btn">Open Build File</button>
-        </article>
-        <article class="plugin-card reveal delay-2" data-rarity="Domain">
-          <div class="card-top"><span class="icon">👁</span><span class="tag">Anime SMP</span></div>
-          <h3>JJK Remake</h3><p>Domains, cursed techniques, particles, boss bars, combat effects, and abilities.</p>
-          <button data-plugin="JJK Remake" class="ghost-btn">Open Build File</button>
-        </article>
-        <article class="plugin-card reveal" data-rarity="Rare">
-          <div class="card-top"><span class="icon">📜</span><span class="tag">Items</span></div>
-          <h3>Scrolls</h3><p>Rare scrolls, unlockable abilities, loot drops, right-click powers, and admin controls.</p>
-          <button data-plugin="Scrolls" class="ghost-btn">Open Build File</button>
-        </article>
-        <article class="plugin-card reveal delay-1" data-rarity="Secure">
-          <div class="card-top"><span class="icon">🔐</span><span class="tag">Storage</span></div>
-          <h3>Vaults</h3><p>Private storage, GUI menus, ranks, economy hooks, and protected access.</p>
-          <button data-plugin="Vaults" class="ghost-btn">Open Build File</button>
-        </article>
-        <article class="plugin-card reveal delay-2" data-rarity="Custom">
-          <div class="card-top"><span class="icon">🔥</span><span class="tag">SMP System</span></div>
-          <h3>SoulForge</h3><p>Artifacts, domains, passives, reveal systems, custom drops, and server progression.</p>
-          <button data-plugin="SoulForge" class="ghost-btn">Open Build File</button>
-        </article>
-      </div>
-    </section>
-
-    <section id="lab" class="section lab-section">
-      <div class="lab-panel reveal">
-        <div>
-          <p class="eyebrow">BUILD LAB</p>
-          <h2>Not just a website — it feels like a server control room.</h2>
-          <p>This section makes the site feel more unique. It shows your service like a custom plugin pipeline instead of a basic business page.</p>
+        <div class="core-orb">
+          <span class="ring ring-a"></span>
+          <span class="ring ring-b"></span>
+          <span class="cube">◆</span>
         </div>
-        <div class="terminal-window">
-          <div class="terminal-head"><span></span><span></span><span></span><b>build-console</b></div>
-<pre id="consoleText"><code>&gt; scanning idea...
-&gt; checking Minecraft version...
-&gt; generating commands...
-&gt; adding permissions...
-&gt; compiling custom-plugin.jar
-&gt; ready for quote</code></pre>
+        <div class="floating-chip chip-1">Totems</div>
+        <div class="floating-chip chip-2">Domains</div>
+        <div class="floating-chip chip-3">GUIs</div>
+        <div class="floating-chip chip-4">SMP Systems</div>
+      </div>
+    </section>
+
+    <section class="section strip reveal">
+      <div class="ticker">
+        <span>Custom Items</span><span>Ability Systems</span><span>Economy</span><span>Cooldowns</span><span>Boss Bars</span><span>Particles</span><span>Domains</span><span>Factions</span><span>Vaults</span><span>Commands</span>
+      </div>
+    </section>
+
+    <section class="section" id="plugins">
+      <div class="section-head reveal">
+        <p class="eyebrow">Plugin vault</p>
+        <h2>Stuff I can build</h2>
+        <p>These cards show the type of plugins and systems customers can order.</p>
+      </div>
+      <div class="plugin-grid" id="pluginGrid"></div>
+    </section>
+
+    <section class="section lab" id="lab">
+      <div class="section-head reveal">
+        <p class="eyebrow">Build Lab</p>
+        <h2>Pick what your server needs</h2>
+        <p>Click features to create a quick build idea before ordering.</p>
+      </div>
+      <div class="lab-shell reveal">
+        <div class="feature-picker" id="featurePicker"></div>
+        <div class="build-preview">
+          <div class="preview-top">
+            <span>Estimated build type</span>
+            <strong id="buildTier">Starter Plugin</strong>
+          </div>
+          <div class="meter"><span id="buildMeter"></span></div>
+          <p id="buildSummary">Select features to generate a plugin idea.</p>
+          <button class="primary-btn full" id="copyBuildIdea">Copy build idea</button>
         </div>
       </div>
-      <div class="feature-row">
-        <div class="feature reveal"><strong>01</strong><h3>Send Idea</h3><p>They send their plugin concept and version.</p></div>
-        <div class="feature reveal delay-1"><strong>02</strong><h3>Get Quote</h3><p>You reply with price, timing, and details.</p></div>
-        <div class="feature reveal delay-2"><strong>03</strong><h3>Build Jar</h3><p>You make the plugin and send the .jar.</p></div>
-      </div>
     </section>
 
-    <section id="pricing" class="section pricing-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">PAY TO BUILD</p>
-        <h2 data-setting="pricingTitle">Choose your build tier</h2>
-        <p>Every button opens a clean contact popup with your Discord and email.</p>
+    <section class="section" id="packages">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pay to build</p>
+        <h2>Choose a package</h2>
+        <p>Click any package to get my Discord and email instantly.</p>
       </div>
-      <div class="pricing-grid">
-        <article class="price-card reveal">
-          <div class="tier-glow"></div>
-          <p class="tier">TIER 1</p>
-          <h3 data-setting="starterName">Starter Plugin</h3>
-          <p class="price" data-setting="starterPrice">$25+</p>
-          <p data-setting="starterDesc">Simple command, item, small ability, or utility plugin.</p>
-          <ul><li>1–2 features</li><li>Basic config</li><li>Setup help</li></ul>
-          <button class="btn btn-glass pay-btn" type="button" data-package="Starter Plugin">Order Starter</button>
-        </article>
-        <article class="price-card featured reveal delay-1">
-          <div class="badge">Best Pick</div>
-          <div class="tier-glow"></div>
-          <p class="tier">TIER 2</p>
-          <h3 data-setting="smpName">SMP System</h3>
-          <p class="price" data-setting="smpPrice">$75+</p>
-          <p data-setting="smpDesc">A gameplay system for servers that want custom mechanics.</p>
-          <ul><li>Abilities or economy</li><li>Cooldowns and permissions</li><li>Config + commands</li><li>Bug fix pass</li></ul>
-          <button class="btn btn-primary pay-btn" type="button" data-package="SMP System">Order SMP System</button>
-        </article>
-        <article class="price-card reveal delay-2">
-          <div class="tier-glow"></div>
-          <p class="tier">TIER 3</p>
-          <h3 data-setting="fullName">Full Custom Plugin</h3>
-          <p class="price" data-setting="fullPrice">$150+</p>
-          <p data-setting="fullDesc">Big plugin with multiple systems, GUIs, custom items, and server-specific gameplay.</p>
-          <ul><li>Multiple modules</li><li>Custom GUIs</li><li>Testing support</li><li>Priority build</li></ul>
-          <button class="btn btn-glass pay-btn" type="button" data-package="Full Custom Plugin">Order Full Build</button>
-        </article>
-      </div>
+      <div class="price-grid" id="priceGrid"></div>
     </section>
 
-    <section id="order" class="section order-section">
+    <section class="section order-section" id="order">
       <div class="order-card reveal">
-        <p class="eyebrow">READY?</p>
-        <h2 data-setting="orderTitle">Generate your plugin order</h2>
-        <p>Fill this out and it creates a copyable order message. Send it to me on Discord or email.</p>
-        <form id="orderForm" autocomplete="on">
-          <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Leave this blank">
-          <div class="form-row"><input required name="name" placeholder="Your name"><input required name="discord" placeholder="Discord username"></div>
-          <div class="form-row"><input required name="version" placeholder="Minecraft version"><select name="budget" required><option value="">Budget</option><option>$25-$75</option><option>$75-$150</option><option>$150+</option></select></div>
-          <textarea required name="idea" rows="5" placeholder="Describe the plugin you want..."></textarea>
-          <button class="btn btn-primary" type="submit">Generate Order Message</button>
+        <div class="order-left">
+          <p class="eyebrow">Ready?</p>
+          <h2>Generate your order message</h2>
+          <p>Fill this out and it creates a clean message you can copy and send to me on Discord or email.</p>
+        </div>
+        <form class="order-form" id="orderForm">
+          <input type="text" id="customerName" name="name" placeholder="Your name" maxlength="50" autocomplete="name" required />
+          <input type="text" id="discordName" name="discord" placeholder="Discord username" maxlength="50" required />
+          <input type="text" id="mcVersion" name="version" placeholder="Minecraft version" maxlength="30" required />
+          <select id="budget" name="budget" required>
+            <option value="">Budget</option>
+            <option>$15 - $45</option>
+            <option>$45 - $90</option>
+            <option>$90+</option>
+            <option>Not sure yet</option>
+          </select>
+          <textarea id="pluginDescription" name="description" placeholder="Describe the plugin you want..." maxlength="800" required></textarea>
+          <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" />
+          <button class="primary-btn full" type="submit">Generate Order Message</button>
         </form>
-        <div id="orderOutput" class="order-output" hidden></div>
       </div>
     </section>
   </main>
 
-  <div class="modal" id="pluginModal" aria-hidden="true">
+  <button class="secret-admin" id="secretAdmin" aria-label="Hidden admin access"></button>
+
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <button class="modal-close" aria-label="Close">×</button>
-      <p class="eyebrow">BUILD FILE</p>
-      <h3 id="modalTitle">Plugin</h3>
-      <p id="modalText">Details</p>
-    </div>
-  </div>
-
-  <div class="modal" id="contactModal" aria-hidden="true">
-    <div class="modal-box contact-box">
-      <button class="modal-close contact-close" aria-label="Close">×</button>
-      <p class="eyebrow">ORDER CONTACT</p>
-      <h3 id="contactTitle">Order a Plugin</h3>
-      <p class="contact-text" id="contactText">Message me with the package name, your Minecraft version, and what you want the plugin to do.</p>
-      <div id="generatedMessageWrap" class="generated-message-wrap" hidden>
-        <label for="generatedMessage">Your order message</label>
-        <textarea id="generatedMessage" rows="9" readonly></textarea>
-        <button class="copy-contact copy-message-btn" type="button" id="copyOrderMessage">Copy Order Message</button>
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <p class="eyebrow" id="modalEyebrow">Order contact</p>
+      <h3 id="modalTitle">Contact me to order</h3>
+      <p id="modalText">Send me your plugin idea and I’ll reply with price/time.</p>
+      <div class="contact-cards">
+        <div><span>Discord</span><strong id="discordContact">purple200pumps</strong></div>
+        <div><span>Email</span><strong id="emailContact">fazecrow31@gmail.com</strong></div>
       </div>
-      <div class="contact-options">
-        <div class="contact-card"><span>Discord</span><strong id="discordText">purple200pumps</strong><button class="copy-contact" type="button" data-copy="purple200pumps">Copy Discord</button></div>
-        <div class="contact-card"><span>Email</span><strong id="emailText">fazecrow31@gmail.com</strong><a class="copy-contact email-link" href="mailto:fazecrow31@gmail.com?subject=Minecraft%20Plugin%20Order">Email Me</a></div>
+      <textarea id="generatedMessage" class="generated-message" readonly hidden></textarea>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="copyDiscordBtn">Copy Discord</button>
+        <button class="secondary-btn" id="copyMessageBtn" hidden>Copy Message</button>
+        <a class="primary-btn" id="emailMeBtn" href="mailto:fazecrow31@gmail.com">Email Me</a>
       </div>
-      <p id="copyStatus" class="copy-status" hidden>Copied.</p>
+      <small class="modal-note">Tip: Discord is usually fastest.</small>
     </div>
   </div>
 
-  <button id="adminSecret" class="admin-secret" aria-label="Admin panel"></button>
-  <div class="admin-lock" id="adminLock" aria-hidden="true">
-    <div class="admin-lock-box">
-      <button class="modal-close" id="adminClose" aria-label="Close">×</button>
-      <p class="eyebrow">ADMIN ACCESS</p>
-      <h3>Enter password</h3>
-      <input id="adminPassword" type="password" placeholder="Password">
-      <button id="adminUnlock" class="btn btn-primary">Open Admin Panel</button>
-      <p id="adminError" class="admin-error" hidden>Wrong password.</p>
-    </div>
-  </div>
-
-  <footer>
-    <p>© 2026 Custom Plugins. Built for Minecraft plugin commissions.</p>
-    <p>Discord: <strong>purple200pumps</strong> • Email: <strong>fazecrow31@gmail.com</strong></p>
-    <p class="tiny-hint">Admin: hidden bottom-left button or press Ctrl + Shift + A.</p>
-  </footer>
-
+  <div class="toast" id="toast">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
