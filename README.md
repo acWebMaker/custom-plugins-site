@@ -45,3 +45,7 @@ In `index.html`, search for `https://discord.com/` and replace those links with 
 ## Security warning
 
 GitHub Pages is static hosting. It does not support a real server firewall or fully private admin panel. This site includes front-end protections, but for real admin safety use Netlify, Vercel, Firebase, Supabase, or another backend login system.
+
+
+## Latest redesign
+This version has a more unique animated SMP/control-room look, upgraded plugin cards, build lab section, package popups, and the order message popup. Upload the unzipped files to GitHub Pages to replace the old site.
